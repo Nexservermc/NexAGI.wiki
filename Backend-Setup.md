@@ -67,7 +67,7 @@ echo '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | python mc_mc
 
 ## 自己写后端
 
-协议很短，见 [PROTOCOL.md](https://github.com/<you>/NexAGI/blob/main/docs/PROTOCOL.md)。最少要实现的：
+协议很短，见 [PROTOCOL.md](https://github.com/Nexservermc/NexAGI/blob/main/docs/PROTOCOL.md)。最少要实现的：
 
 | 需求 | 接口 |
 |---|---|
