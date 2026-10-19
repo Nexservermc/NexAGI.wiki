@@ -1,13 +1,13 @@
 # 后端接入
 
-插件只负责两件事：把消息推出去、把 `mc_say` 的话收回来。中间那层（中转 + 工具）可以自己写。
+插件只负责两件事：把消息推出去、把 `server_say` 的话收回来。中间那层（中转 + 工具）可以自己写。
 
 ## 参考后端
 
 ```
 server/
   mc_ai_bridge.py     中转：插件 <-> Agent，NDJSON 流式
-  mc_mcp_server.py    MCP 工具：mc_say / mc_status
+  mc_mcp_server.py    MCP 工具：server_say / mc_status
   .env.example
 ```
 
@@ -50,7 +50,7 @@ mcp_servers:
       - C:\path\to\server\mc_mcp_server.py
 ```
 
-重启网关后，工具列表里应该出现 `mc_say`、`mc_status`。验证方式（不用模型）：
+重启网关后，工具列表里应该出现 `server_say`、`mc_status`。验证方式（不用模型）：
 
 ```bash
 echo '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | python mc_mcp_server.py
@@ -99,14 +99,14 @@ http.createServer((req, res) => {
 }).listen(8899, '127.0.0.1');
 ```
 
-## 关于 `tools: []`
+## 两个工具的分工
 
-`/agi` 的请求体里会带：
+| 工具 | 用途 | 落到插件哪个接口 |
+|---|---|---|
+| `server_say` | 公屏说话，全服可见 | `POST /say` |
+| `mc_agi` | 私聊某个玩家，只有他可见 | `POST /reply` |
+| `server_command` | 执行服务器指令（仅 OP 请求生效） | `POST /cmd` |
 
-```json
-{"tools": [], "tool_choice": "none"}
-```
+两者都要求模型**主动调用**：直接输出正文玩家看不到。工具描述里已经写了这点，中转还会在每条消息末尾补一句提醒，因为只靠描述时模型偶尔会忘记。
 
-目的：这一路是"直接出正文"的私聊，不该让模型去调 `mc_say`（会漏到公屏）。有的网关不认这两个字段会回 400/422，中转会自动去掉它们重试一次，此时靠用户消息里的文字约束兜底。
-
-如果你自己写后端，建议保留这个策略：**能关工具就关，关不掉靠提示词**。
+`/agi` 现在也是工具驱动（`mc_agi`），不再有"直接出正文"的特殊通道，所以也不需要再往请求里塞 `tools: []`。

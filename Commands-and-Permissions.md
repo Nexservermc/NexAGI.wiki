@@ -13,9 +13,9 @@
 行为：
 
 1. 回显 `[你 -> NEX AGI] 你输入的内容`
-2. action bar 开始跳星星：`✦ thinkink. ✦` → `✧ thinkink.. ✧` → …
-3. 收到内容后逐字显示在 action bar
-4. 全部打完，action bar 清空，完整回答以 `[NEX AGI 私聊]` 前缀发到聊天栏——**只有提问的人能看到**
+2. action bar 开始跳点：`✦ thinkink` → `✦ thinkink.` → …（每 0.3 秒长一个点）
+3. AI 调 `mc_agi` 工具后，内容逐字显示在 action bar
+4. 全部打完，action bar 清空，完整回答以橙色 `=[NEXAGI]=` 前缀发到聊天栏——**只有提问的人能看到**
 
 Tab 补全：输入 `/agi ` 按 Tab 会补出 `<在此输入聊天内容>`，把它替换成你的话即可。如果直接原样回车，插件会拦下并提示用法。
 

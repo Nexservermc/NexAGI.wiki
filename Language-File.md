@@ -19,7 +19,7 @@
 
 | 键 | 默认 | 说明 |
 |---|---|---|
-| `private-format` | `&5[NEX AGI 私聊] &f` | 最终回答的前缀 |
+| `private-format` | `&6=[NEXAGI]= &f` | 最终回答的前缀 |
 | `echo-format` | `&7[你 -> NEX AGI] &f{text}` | 玩家发出提问后的回显，`{text}` = 提问内容 |
 | `thinking-prefix` | `&9✦ ` | 文字前面的静态标记（默认亮蓝星号），支持颜色码 |
 | `thinking-text` | `thinkink` | 中间的文字（点号在下一项配） |
